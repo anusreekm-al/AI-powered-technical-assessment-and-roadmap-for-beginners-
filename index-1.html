@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & ML Beginner Roadmap Tracker</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #10b981;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Section Layouts */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--text-main);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        /* Quiz Styling */
+        .quiz-question {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .option-label {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-label:hover {
+            background: #e2e8f0;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        #quiz-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Roadmap Styling */
+        .roadmap-stage {
+            border-left: 3px dashed #cbd5e1;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .roadmap-stage::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 4px;
+            width: 13px;
+            height: 13px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .stage-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .stage-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .stage-timeline {
+            font-size: 0.85rem;
+            background: #dbeafe;
+            color: var(--primary-color);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .stage-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 15px;
+            width: 100%;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--secondary-color);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AI Learning Navigator</h1>
+        <p>Assess your skills and track your roadmap to mastering Machine Learning</p>
+    </header>
+
+    <!-- Section 1: Skill Assessment Quiz -->
+    <div class="section-card" id="assessment-section">
+        <h2>Phase 1: Technical Baseline Assessment</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Answer these questions honestly to check your current readiness.</p>
+        
+        <form id="quiz-form">
+            <!-- Question 1 -->
+            <div class="quiz-question">
+                <p>1. What is your current comfort level with basic programming concepts (loops, functions, arrays)?</p>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q1" value="0" required> I am completely new to programming.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="1"> I know basics in a language like C, C++, or Java.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="2"> I write code easily and understand data structures.</label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="quiz-question">
+                <p>2. How familiar are you with matrix operations or basic probability math?</p>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q2" value="0" required> I have forgotten high-school math entirely.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="1"> I remember basics but haven't used them in code.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="2"> Confident. I understand vectors, matrices, and distributions.</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Submit Assessment</button>
+        </form>
+
+        <div id="quiz-result"></div>
+    </div>
+
+    <!-- Section 2: Interactive Roadmap -->
+    <div class="section-card">
+        <h2>Phase 2: Your Learning Roadmap</h2>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">Check off the items as you complete them to track your curriculum progress.</p>
+        
+        <!-- Progress Bar Tracking UI -->
+        <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: 600;">
+            <span>Overall Roadmap Progress</span>
+            <span id="progress-text">0% Completed</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="main-progress"></div>
+        </div>
+
+        <!-- Stage 1 -->
+        <div class="roadmap-stage">
+            <div class="stage-header">
+                <input type="checkbox" class="roadmap-check" id="check1" onclick="updateProgress()">
+                <span class="stage-title">Stage 1: Logic, Math & Python Foundations</span>
+                <span class="stage-timeline">Months 1–3</span>
+            </div>
+            <p class="stage-desc">Master clean Python programming, linear algebra foundations (matrices), logic gates, and handling raw datasets using Pandas and NumPy.</p>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="roadmap-stage">
+            <div class="stage-header">
+                <input type="checkbox" class="roadmap-check" id="check2" onclick="updateProgress()">
+                <span class="stage-title">Stage 2: Classical Machine Learning</span>
+                <span class="stage-timeline">Months 4–6</span>
+            </div>
+            <p class="stage-desc">Learn how algorithms fit data patterns. Explore Scikit-Learn for Supervised Models (Regression, Decision Trees) and Unsupervised Clustering.</p>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="roadmap-stage">
+            <div class="stage-header">
+                <input type="checkbox" class="roadmap-check" id="check3" onclick="updateProgress()">
+                <span class="stage-title">Stage 3: Deep Learning & Neural Networks</span>
+                <span class="stage-timeline">Months 7–9</span>
+            </div>
+            <p class="stage-desc">Dive into layers of neurons. Grasp the inner workings of backpropagation, loss reduction gradients, and utilize PyTorch or TensorFlow frameworks.</p>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="roadmap-stage" style="border-left: none; margin-bottom: 0;">
+            <div class="stage-header">
+                <input type="checkbox" class="roadmap-check" id="check4" onclick="updateProgress()">
+                <span class="stage-title">Stage 4: Modern Generative AI & RAG</span>
+                <span class="stage-timeline">Months 10+</span>
+            </div>
+            <p class="stage-desc">Work with Large Language Models (LLMs), prompt structures, vector vector-storage databases, and connect external data architectures using RAG tools.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // JavaScript Logic for processing Quiz Results
+    document.getElementById('quiz-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Grab values from radio inputs
+        const q1 = parseInt(document.querySelector('input[name="q1"]:checked').value);
+        const q2 = parseInt(document.querySelector('input[name="q2"]:checked').value);
+        
+        const totalScore = q1 + q2;
+        const resultDiv = document.getElementById('quiz-result');
+        resultDiv.style.display = "block";
+        
+        // Dynamic Recommendation Rule Engine
+        if (totalScore <= 1) {
+            resultDiv.style.backgroundColor = "#ffedd5";
+            resultDiv.style.color = "#c2410c";
+            resultDiv.innerHTML = "🎯 <strong>Recommended Action:</strong> Start directly at <strong>Stage 1</strong>. Focus intensely on core Python coding and logical problem solving before looking at ML models.";
+        } else if (totalScore === 2 || totalScore === 3) {
+            resultDiv.style.backgroundColor = "#e0f2fe";
+            resultDiv.style.color = "#0369a1";
+            resultDiv.innerHTML = "⚡ <strong>Recommended Action:</strong> You have decent basics! Do a quick refresh on foundational math matrices, then move swiftly into <strong>Stage 2 (Machine Learning)</strong>.";
+        } else {
+            resultDiv.style.backgroundColor = "#dcfce7";
+            resultDiv.style.color = "#15803d";
+            resultDiv.innerHTML = "🚀 <strong>Recommended Action:</strong> Excellent profile setup! You can safely skim Stage 1 guidelines and jump deep into structural model building in <strong>Stage 2 & 3</strong>.";
+        }
+    });
+
+    // JavaScript Logic for calculating Roadmap Checklist progress bar
+    function updateProgress() {
+        const totalCheckboxes = document.querySelectorAll('.roadmap-check').length;
+        const checkedBoxes = document.querySelectorAll('.roadmap-check:checked').length;
+        
+        // Calculate percentages
+        const progressPercentage = Math.round((checkedBoxes / totalCheckboxes) * 100);
+        
+        // Update DOM visual graphics
+        document.getElementById('main-progress').style.width = progressPercentage + '%';
+        document.getElementById('progress-text').innerText = progressPercentage + '% Completed';
+    }
+</script>
+
+</body>
+</html>
